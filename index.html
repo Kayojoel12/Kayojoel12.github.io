@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BizPilot — la gestion de votre commerce, au même endroit</title>
+<meta name="description" content="Ventes, stock, clients, factures et équipe : BizPilot tient votre commerce à jour. Un mois d'essai gratuit, puis la formule qui vous convient.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --encre: #0E2A47;
+    --encre-douce: #45607d;
+    --fond: #EEF2F7;
+    --papier: #FFFFFF;
+    --bleu: #2563EB;
+    --bleu-fonce: #1D4ED8;
+    --souci: #F2B33D;
+    --vert-wa: #1FA855;
+    --ligne: #D5DEE9;
+    --rayon: 18px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--encre);
+    background: var(--fond);
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--souci); outline-offset: 3px; border-radius: 6px; }
+  .contenu { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* En-tête */
+  header { padding: 22px 0; }
+  header .contenu { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 22px; text-decoration: none; letter-spacing: -0.02em; }
+  .logo-marque { width: 34px; height: 34px; border-radius: 10px; background: var(--encre); color: var(--souci); display: grid; place-items: center; font-size: 18px; }
+  nav { display: flex; gap: 26px; align-items: center; font-weight: 500; }
+  nav a { text-decoration: none; }
+  nav a:hover { color: var(--bleu); }
+  .bouton {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 13px 22px; border-radius: 999px; font: inherit; font-weight: 700;
+    text-decoration: none; border: 2px solid transparent; cursor: pointer; transition: background .15s, color .15s, border-color .15s;
+  }
+  .bouton-plein { background: var(--bleu); color: #fff; }
+  .bouton-plein:hover { background: var(--bleu-fonce); }
+  .bouton-contour { border-color: var(--encre); color: var(--encre); background: transparent; }
+  .bouton-contour:hover { background: var(--encre); color: #fff; }
+  .bouton-petit { padding: 9px 16px; font-size: 15px; }
+
+  /* Ouverture */
+  .ouverture { padding: 40px 0 90px; }
+  .ouverture .contenu { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: center; }
+  h1 { font-size: clamp(42px, 6vw, 72px); line-height: 1.02; letter-spacing: -0.035em; margin: 0 0 22px; font-weight: 800; }
+  .chapeau { font-size: 20px; color: var(--encre-douce); max-width: 34ch; margin: 0 0 32px; }
+  .actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  .offre-essai { margin-top: 26px; display: inline-flex; align-items: center; gap: 10px; font-weight: 500; color: var(--encre-douce); }
+  .offre-essai strong { white-space: nowrap; background: var(--souci); color: var(--encre); padding: 2px 10px; border-radius: 6px; }
+
+  /* Ticket de caisse */
+  .ticket-zone { display: flex; justify-content: center; }
+  .ticket {
+    width: min(340px, 100%);
+    background: var(--papier);
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 14px;
+    padding: 26px 24px 30px;
+    box-shadow: 0 30px 60px -30px rgba(14, 42, 71, .45);
+    transform: rotate(2deg);
+    position: relative;
+    -webkit-mask: radial-gradient(circle 7px at 50% 100%, transparent 98%, #000) 0 0/18px 100%;
+            mask: radial-gradient(circle 7px at 50% 100%, transparent 98%, #000) 0 0/18px 100%;
+  }
+  .ticket-titre { text-align: center; font-weight: 500; font-size: 16px; }
+  .ticket-sous { text-align: center; color: #6b7c8f; margin-bottom: 14px; }
+  .ticket hr { border: 0; border-top: 1.5px dashed #b9c5d3; margin: 12px 0; }
+  .ligne-ticket { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; }
+  .ticket-total { font-weight: 500; font-size: 17px; }
+  .ticket-pied { text-align: center; color: #6b7c8f; margin-top: 12px; }
+  .ticket .ligne-ticket, .ticket hr, .ticket-total, .ticket-pied { opacity: 0; animation: imprime .35s ease-out forwards; }
+  @keyframes imprime { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .ticket .ligne-ticket, .ticket hr, .ticket-total, .ticket-pied { animation: none; opacity: 1; }
+  }
+
+  /* Sections */
+  section { padding: 90px 0; }
+  h2 { font-size: clamp(32px, 4vw, 46px); letter-spacing: -0.03em; line-height: 1.08; margin: 0 0 16px; font-weight: 800; }
+  .intro-section { color: var(--encre-douce); max-width: 56ch; margin: 0 0 48px; font-size: 19px; }
+
+  .fonctions { background: var(--papier); }
+  .liste-fonctions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1.5px solid var(--encre); }
+  .fonction { padding: 28px 28px 32px 0; border-bottom: 1px solid var(--ligne); }
+  .fonction:not(:nth-child(3n)) { border-right: 1px solid var(--ligne); }
+  .fonction:not(:nth-child(3n+1)) { padding-left: 28px; }
+  .fonction h3 { margin: 0 0 8px; font-size: 21px; letter-spacing: -0.01em; }
+  .fonction p { margin: 0; color: var(--encre-douce); }
+  .etiquette-sp { display: inline-block; font-size: 13px; font-weight: 700; background: var(--encre); color: var(--souci); padding: 2px 9px; border-radius: 999px; margin-left: 6px; vertical-align: 3px; }
+
+  /* Étapes */
+  .etapes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; counter-reset: etape; }
+  .etape { counter-increment: etape; }
+  .etape::before { content: counter(etape); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--encre); color: #fff; font-weight: 700; margin-bottom: 16px; }
+  .etape h3 { margin: 0 0 6px; font-size: 21px; }
+  .etape p { margin: 0; color: var(--encre-douce); }
+
+  /* Formules */
+  .formules { background: var(--encre); color: #fff; }
+  .formules .intro-section { color: #b7c6d8; }
+  .grille-formules { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; align-items: stretch; }
+  .formule {
+    background: #fff; color: var(--encre); border-radius: var(--rayon); padding: 26px 22px 22px;
+    display: flex; flex-direction: column;
+  }
+  .formule-essai { background: var(--souci); }
+  .formule-mise-en-avant { outline: 3px solid var(--bleu); outline-offset: -3px; }
+  .formule h3 { margin: 0; font-size: 24px; letter-spacing: -0.02em; }
+  .formule .pour-qui { margin: 4px 0 18px; color: var(--encre-douce); font-size: 15px; min-height: 4.4em; }
+  .formule-essai .pour-qui { color: #5a4313; }
+  .prix { font-size: 36px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+  .prix small { font-size: 15px; font-weight: 500; letter-spacing: 0; }
+  .prix-detail { font-size: 15px; margin: 6px 0 18px; color: var(--encre-douce); min-height: 3em; }
+  .formule-essai .prix-detail { color: #5a4313; }
+  .formule ul { list-style: none; padding: 0; margin: 0 0 22px; flex: 1; }
+  .formule li { padding: 7px 0 7px 26px; position: relative; border-top: 1px solid rgba(14, 42, 71, .1); font-size: 15.5px; }
+  .formule li::before { content: ""; position: absolute; left: 2px; top: 14px; width: 12px; height: 7px; border-left: 2.5px solid currentColor; border-bottom: 2.5px solid currentColor; transform: rotate(-45deg); }
+  .choix { display: grid; gap: 8px; }
+  .choix .bouton { padding: 12px 10px; }
+  .lien-essai { grid-column: 1 / -1; }
+  .bouton-wa { background: var(--vert-wa); color: #fff; }
+  .bouton-wa:hover { background: #17863f; }
+  .bouton-mail { border-color: var(--encre); color: var(--encre); }
+  .bouton-mail:hover { background: var(--encre); color: #fff; }
+  .lien-essai { text-align: center; font-weight: 700; font-size: 15px; margin-top: 4px; }
+  .note-formules { margin-top: 28px; color: #b7c6d8; font-size: 15px; max-width: 70ch; }
+
+  /* Contact */
+  .contact .contenu { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  .coordonnees { display: grid; gap: 14px; }
+  .coordonnee { display: flex; justify-content: space-between; align-items: center; gap: 16px; background: var(--papier); border-radius: 14px; padding: 18px 20px; text-decoration: none; border: 1px solid var(--ligne); }
+  .coordonnee:hover { border-color: var(--encre); }
+  .coordonnee span { color: var(--encre-douce); font-size: 15px; }
+  .coordonnee strong { font-size: 18px; }
+
+  footer { padding: 32px 0 48px; color: var(--encre-douce); font-size: 15px; }
+  footer .contenu { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--ligne); padding-top: 24px; }
+
+  @media (max-width: 960px) {
+    .ouverture .contenu, .contact .contenu { grid-template-columns: 1fr; }
+    .grille-formules { grid-template-columns: repeat(2, 1fr); }
+    .liste-fonctions { grid-template-columns: repeat(2, 1fr); }
+    .fonction, .fonction:not(:nth-child(3n+1)) { padding: 24px 20px 26px 0; border-right: 0 !important; }
+    .fonction:nth-child(2n) { padding-left: 20px; border-left: 1px solid var(--ligne); }
+    .etapes { grid-template-columns: 1fr; }
+    .choix { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 620px) {
+    nav a:not(.bouton) { display: none; }
+    .grille-formules, .liste-fonctions { grid-template-columns: 1fr; }
+    .fonction:nth-child(2n) { padding-left: 0; border-left: 0; }
+    section { padding: 64px 0; }
+    .ticket { transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="contenu">
+    <a class="logo" href="#haut" aria-label="BizPilot, retour en haut"><span class="logo-marque" aria-hidden="true">B</span>BizPilot</a>
+    <nav aria-label="Navigation principale">
+      <a href="#fonctions">Fonctions</a>
+      <a href="#formules">Formules</a>
+      <a href="#contact">Contact</a>
+      <a class="bouton bouton-contour bouton-petit" href="https://bizpilot-intelligence.netlify.app/">Se connecter</a>
+    </nav>
+  </div>
+</header>
+
+<main id="haut">
+  <div class="ouverture">
+    <div class="contenu">
+      <div>
+        <h1>Votre commerce, tenu au propre.</h1>
+        <p class="chapeau">Ventes, stock, clients, factures et équipe : BizPilot garde tout à jour, au même endroit, sur ordinateur comme sur téléphone.</p>
+        <div class="actions">
+          <a class="bouton bouton-plein" href="https://bizpilot-intelligence.netlify.app/">Créer mon compte gratuit</a>
+          <a class="bouton bouton-contour" href="#formules">Voir les formules</a>
+        </div>
+        <p class="offre-essai"><strong>1 mois offert</strong> sans engagement, à l'inscription.</p>
+      </div>
+      <div class="ticket-zone" aria-hidden="true">
+        <div class="ticket">
+          <div class="ticket-titre">BOUTIQUE DU MARCHÉ</div>
+          <div class="ticket-sous">Ticket n° V-2026-1202</div>
+          <hr style="animation-delay:.2s">
+          <div class="ligne-ticket" style="animation-delay:.45s"><span>Casque Bluetooth x1</span><span>1 450</span></div>
+          <div class="ligne-ticket" style="animation-delay:.7s"><span>Housse x1</span><span>400</span></div>
+          <div class="ligne-ticket" style="animation-delay:.95s"><span>Câble USB-C x2</span><span>180</span></div>
+          <hr style="animation-delay:1.2s">
+          <div class="ligne-ticket ticket-total" style="animation-delay:1.45s"><span>TOTAL</span><span>2 030 DH</span></div>
+          <div class="ligne-ticket" style="animation-delay:1.65s"><span>Stock mis à jour</span><span>✓</span></div>
+          <div class="ligne-ticket" style="animation-delay:1.85s"><span>Client : S. Idrissi</span><span>✓</span></div>
+          <div class="ticket-pied" style="animation-delay:2.1s">Merci de votre visite</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="fonctions" id="fonctions">
+    <div class="contenu">
+      <h2>Tout ce que fait votre comptoir, en un seul outil.</h2>
+      <p class="intro-section">Chaque vente met à jour le stock, la fiche du client et vos comptes. Plus besoin de recopier d'un cahier à l'autre.</p>
+      <div class="liste-fonctions">
+        <div class="fonction"><h3>Ventes et factures</h3><p>Encaissez, éditez la facture signée et suivez ce qui reste à payer.</p></div>
+        <div class="fonction"><h3>Stock et inventaire</h3><p>Chaque entrée et sortie est notée. Vous savez quoi racheter, et quand.</p></div>
+        <div class="fonction"><h3>Clients et dettes</h3><p>Historique d'achats, montants réglés et soldes dus, client par client.</p></div>
+        <div class="fonction"><h3>Achats et fournisseurs</h3><p>Commandes, réceptions et dépenses, rangées par fournisseur.</p></div>
+        <div class="fonction"><h3>Équipe et droits</h3><p>Invitez vos employés et choisissez ce que chacun peut voir ou modifier.</p></div>
+        <div class="fonction"><h3>Scan QR et BizPilot IA<span class="etiquette-sp">Super Pro</span></h3><p>Vendez en scannant les produits, et posez vos questions à l'assistant sur vos chiffres.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="demarrer">
+    <div class="contenu">
+      <h2>Démarrer prend cinq minutes.</h2>
+      <p class="intro-section">Vos données restent privées : chaque entreprise a son propre espace, vide au départ, que personne d'autre ne peut consulter.</p>
+      <div class="etapes">
+        <div class="etape"><h3>Créez votre compte</h3><p>Votre espace est prêt tout de suite, vide et réservé à votre entreprise.</p></div>
+        <div class="etape"><h3>Utilisez-le un mois gratuitement</h3><p>Toutes les fonctions de base, pendant 30 jours, sans rien payer.</p></div>
+        <div class="etape"><h3>Choisissez votre formule</h3><p>Envoyez-nous votre choix par WhatsApp ou par e-mail : nous l'activons pour vous.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="formules" id="formules">
+    <div class="contenu">
+      <h2>Une formule pour chaque taille de commerce.</h2>
+      <p class="intro-section">Cliquez sur la formule de votre choix : le message est déjà écrit, il ne reste qu'à l'envoyer.</p>
+      <div class="grille-formules">
+
+        <article class="formule formule-essai" data-formule="Essai gratuit">
+          <h3>Essai gratuit</h3>
+          <p class="pour-qui">Pour découvrir BizPilot avec votre propre commerce.</p>
+          <div class="prix">0 DH</div>
+          <p class="prix-detail">pendant 1 mois</p>
+          <ul>
+            <li>Ventes, stock, clients</li>
+            <li>Achats, fournisseurs, dépenses</li>
+            <li>Factures et tableau de bord</li>
+          </ul>
+          <div class="choix">
+            <a class="bouton bouton-wa" data-canal="whatsapp" href="#">WhatsApp</a>
+            <a class="bouton bouton-mail" data-canal="email" href="#">E-mail</a>
+            <a class="lien-essai" href="https://bizpilot-intelligence.netlify.app/">ou créer mon compte directement</a>
+          </div>
+        </article>
+
+        <article class="formule formule-mise-en-avant" data-formule="Standard" data-prix="199 DH par mois + 49 DH par poste">
+          <h3>Standard</h3>
+          <p class="pour-qui">Pour la boutique qui tourne au quotidien.</p>
+          <div class="prix">199 DH <small>/ mois</small></div>
+          <p class="prix-detail">+ 49 DH par poste employé</p>
+          <ul>
+            <li>Tout l'essai, sans limite de durée</li>
+            <li>Employés avec droits par poste</li>
+            <li>Inventaires et grand livre</li>
+          </ul>
+          <div class="choix">
+            <a class="bouton bouton-wa" data-canal="whatsapp" href="#">WhatsApp</a>
+            <a class="bouton bouton-mail" data-canal="email" href="#">E-mail</a>
+          </div>
+        </article>
+
+        <article class="formule" data-formule="Pro">
+          <h3>Pro</h3>
+          <p class="pour-qui">Pour le commerce qui grandit et gère plus de postes.</p>
+          <div class="prix">Sur devis</div>
+          <p class="prix-detail">selon votre nombre de postes</p>
+          <ul>
+            <li>Tout Standard</li>
+            <li>Accompagnement à la mise en place</li>
+            <li>Tarif adapté à votre équipe</li>
+          </ul>
+          <div class="choix">
+            <a class="bouton bouton-wa" data-canal="whatsapp" href="#">WhatsApp</a>
+            <a class="bouton bouton-mail" data-canal="email" href="#">E-mail</a>
+          </div>
+        </article>
+
+        <article class="formule" data-formule="Super Pro">
+          <h3>Super Pro</h3>
+          <p class="pour-qui">Pour vendre plus vite et piloter avec l'IA.</p>
+          <div class="prix">Sur devis</div>
+          <p class="prix-detail">tarif indiqué à la validation</p>
+          <ul>
+            <li>Tout Pro</li>
+            <li>Vente par scan QR</li>
+            <li>Assistant BizPilot IA</li>
+          </ul>
+          <div class="choix">
+            <a class="bouton bouton-wa" data-canal="whatsapp" href="#">WhatsApp</a>
+            <a class="bouton bouton-mail" data-canal="email" href="#">E-mail</a>
+          </div>
+        </article>
+
+      </div>
+      <p class="note-formules">Chaque demande arrive directement à l'administrateur de BizPilot, qui valide votre formule et vous répond. Vous pouvez aussi la demander depuis l'application, dans Paramètres › Facturation.</p>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="contenu">
+      <div>
+        <h2>Une question avant de commencer ?</h2>
+        <p class="intro-section" style="margin-bottom:0">Écrivez-nous : nous répondons sur WhatsApp comme par e-mail.</p>
+      </div>
+      <div class="coordonnees">
+        <a class="coordonnee" data-canal="whatsapp" data-formule="" href="#"><span>WhatsApp</span><strong>+237 680 36 09 14</strong></a>
+        <a class="coordonnee" data-canal="email" data-formule="" href="#"><span>E-mail</span><strong>kayojoel60@gmail.com</strong></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="contenu">
+    <span>© 2026 BizPilot</span>
+    <a href="https://bizpilot-intelligence.netlify.app/">Accéder à l'application</a>
+  </div>
+</footer>
+
+<script>
+  // Liens WhatsApp et e-mail préremplis selon la formule cliquée.
+  var WHATSAPP = "237680360914";
+  var EMAIL = "kayojoel60@gmail.com";
+
+  function message(formule, prix) {
+    if (!formule) {
+      return "Bonjour, j'ai une question sur BizPilot.\n\nNom : \nEntreprise : ";
+    }
+    if (formule === "Essai gratuit") {
+      return "Bonjour, je souhaite démarrer l'essai gratuit d'un mois de BizPilot.\n\n"
+        + "Nom : \nEntreprise : \nE-mail du compte : ";
+    }
+    return "Bonjour, je souhaite souscrire à la formule " + formule + " de BizPilot"
+      + (prix ? " (" + prix + ")" : "") + ".\n\n"
+      + "Nom : \nEntreprise : \nE-mail du compte : \nNombre de postes employés : ";
+  }
+
+  document.querySelectorAll("[data-canal]").forEach(function (lien) {
+    var carte = lien.closest("[data-formule]");
+    var formule = carte ? carte.getAttribute("data-formule") : "";
+    var prix = carte ? carte.getAttribute("data-prix") : "";
+    var texte = message(formule, prix);
+    if (lien.getAttribute("data-canal") === "whatsapp") {
+      lien.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(texte);
+      lien.target = "_blank";
+      lien.rel = "noopener";
+    } else {
+      var sujet = formule ? "BizPilot : demande de formule " + formule : "BizPilot : question";
+      lien.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(sujet) + "&body=" + encodeURIComponent(texte);
+    }
+  });
+</script>
+</body>
+</html>
